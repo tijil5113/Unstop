@@ -1,0 +1,116 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>UNSTOP ROBOWARS 2026 — Winner Reward Portal</title>
+  <link rel="stylesheet" href="style.css">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Syne:wght@500;600;700;800&family=DM+Sans:ital,opsz,wght@0,9..40,400;0,9..40,500;0,9..40,600&display=swap" rel="stylesheet">
+</head>
+<body>
+  <!-- Ambient background -->
+  <div class="bg-ambient" aria-hidden="true"></div>
+  <div class="bg-grain" aria-hidden="true"></div>
+
+  <!-- ========== PAGE 1: LOGIN ========== -->
+  <div id="loginPage" class="page page-login active">
+    <div class="login-card card">
+      <div class="logo-wrap">
+        <img src="unstop%20logo.webp" alt="Unstop" class="logo">
+      </div>
+      <p class="login-badge">Winner Reward Portal</p>
+      <h1 class="login-title">UNSTOP ROBOWARS<br>HACKATHON 2026</h1>
+      <p class="login-tagline">Enter your credentials to unlock your winner experience.</p>
+      <form id="loginForm" class="login-form" autocomplete="off">
+        <div class="form-group">
+          <label for="rollNumber">Roll Number</label>
+          <input type="text" id="rollNumber" placeholder="e.g. 24CS0492" required>
+        </div>
+        <div class="form-group">
+          <label for="secretCode">Secret Code</label>
+          <input type="password" id="secretCode" placeholder="Enter your secret code" required>
+        </div>
+        <p id="loginError" class="error-msg" role="alert" aria-live="polite"></p>
+        <button type="submit" class="btn btn-unlock">
+          <span class="btn-text">Unlock Reward</span>
+          <span class="btn-shine" aria-hidden="true"></span>
+        </button>
+      </form>
+    </div>
+  </div>
+
+  <!-- ========== PAGE 2: REDEEM (after login) ========== -->
+  <div id="redeemPage" class="page page-redeem" aria-hidden="true">
+    <div class="redeem-inner">
+      <div class="redeem-head reveal-item">
+        <div class="logo-wrap">
+          <img src="unstop%20logo.webp" alt="Unstop" class="logo logo-redeem">
+        </div>
+        <h2 class="congrats">
+          Congratulations, <span id="winnerName" class="winner-name"></span>
+          <span class="congrats-emoji" aria-hidden="true">🎉</span>
+        </h2>
+        <p class="congrats-sub">You built something extraordinary. Here’s your reward.</p>
+      </div>
+
+      <div class="card info-card reveal-item">
+        <p class="info-text">
+          This reward is presented in recognition of your <strong>outstanding performance</strong>
+          at the UNSTOP Robowars 2026 Hackathon.
+        </p>
+        <p class="info-text">
+          Your project <strong>‘AegisDesk – AI-Powered Desktop Environment’</strong> demonstrated
+          innovation, strong system design, and real-world applicability. Well earned.
+        </p>
+      </div>
+
+      <section class="reward-section reveal-item">
+        <div class="card reward-card">
+          <div class="reward-head">
+            <p class="reward-amount">Redeem ₹2,000</p>
+            <p class="reward-subtext">Gift Card Reward</p>
+          </div>
+          <p class="reward-choose">Choose your platform</p>
+          <div class="platforms">
+            <button type="button" class="platform-card" data-url="https://www.ajio.com/" data-platform="AJIO">
+              <span class="platform-name">AJIO</span>
+            </button>
+            <button type="button" class="platform-card" data-url="https://www.amazon.in/" data-platform="Amazon">
+              <span class="platform-name">Amazon</span>
+            </button>
+            <button type="button" class="platform-card" data-url="https://www.flipkart.com/" data-platform="Flipkart">
+              <span class="platform-name">Flipkart</span>
+            </button>
+            <button type="button" class="platform-card" data-url="https://www.myntra.com/" data-platform="Myntra">
+              <span class="platform-name">Myntra</span>
+            </button>
+          </div>
+        </div>
+      </section>
+
+      <div class="certificate-wrap reveal-item">
+        <button type="button" id="downloadCertificate" class="btn btn-certificate">
+          <span class="btn-text">Download Certificate</span>
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <!-- ========== REDEEM MODAL ========== -->
+  <div id="redeemModal" class="modal" role="dialog" aria-modal="true" aria-labelledby="modalTitle" hidden>
+    <div class="modal-backdrop" id="modalBackdrop"></div>
+    <div class="modal-content">
+      <h3 id="modalTitle" class="modal-title">Ready to redeem?</h3>
+      <p class="modal-text">You’re about to use your <strong>₹2,000</strong> gift card. The platform will open in a new tab.</p>
+      <div class="modal-actions">
+        <button type="button" id="modalCancel" class="btn btn-ghost">Cancel</button>
+        <button type="button" id="modalConfirm" class="btn btn-primary">Confirm</button>
+      </div>
+    </div>
+  </div>
+
+  <script src="script.js"></script>
+</body>
+</html>
