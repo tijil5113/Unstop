@@ -72,20 +72,62 @@
             <p class="reward-amount">Redeem ₹2,000</p>
             <p class="reward-subtext">Gift Card Reward</p>
           </div>
-          <p class="reward-choose">Choose your platform</p>
-          <div class="platforms">
-            <button type="button" class="platform-card" data-url="https://www.ajio.com/" data-platform="AJIO">
-              <span class="platform-name">AJIO</span>
-            </button>
-            <button type="button" class="platform-card" data-url="https://www.amazon.in/" data-platform="Amazon">
-              <span class="platform-name">Amazon</span>
-            </button>
-            <button type="button" class="platform-card" data-url="https://www.flipkart.com/" data-platform="Flipkart">
-              <span class="platform-name">Flipkart</span>
-            </button>
-            <button type="button" class="platform-card" data-url="https://www.myntra.com/" data-platform="Myntra">
-              <span class="platform-name">Myntra</span>
-            </button>
+          <p class="reward-choose">How do you want to redeem?</p>
+          <p class="reward-hint">Use the full amount on one platform or split it across multiple (e.g. ₹500 on one, ₹1,500 on another).</p>
+          <div class="redeem-mode-toggles">
+            <button type="button" class="mode-btn active" data-mode="single" id="modeSingle">Use on one platform</button>
+            <button type="button" class="mode-btn" data-mode="split" id="modeSplit">Split across platforms</button>
+          </div>
+
+          <!-- Single platform: choose one -->
+          <div id="singlePlatformWrap" class="platform-wrap">
+            <p class="reward-choose-sub">Choose your platform</p>
+            <div class="platforms" id="singlePlatforms">
+              <button type="button" class="platform-card" data-url="https://www.ajio.com/" data-platform="AJIO">
+                <span class="platform-name">AJIO</span>
+              </button>
+              <button type="button" class="platform-card" data-url="https://www.amazon.in/" data-platform="Amazon">
+                <span class="platform-name">Amazon</span>
+              </button>
+              <button type="button" class="platform-card" data-url="https://www.flipkart.com/" data-platform="Flipkart">
+                <span class="platform-name">Flipkart</span>
+              </button>
+              <button type="button" class="platform-card" data-url="https://www.myntra.com/" data-platform="Myntra">
+                <span class="platform-name">Myntra</span>
+              </button>
+              <button type="button" class="platform-card" data-url="https://www.reliancetrends.com/" data-platform="Reliance Trends">
+                <span class="platform-name">Reliance Trends</span>
+              </button>
+            </div>
+          </div>
+
+          <!-- Split: allocate amount per platform -->
+          <div id="splitPlatformWrap" class="platform-wrap split-wrap" hidden>
+            <p class="reward-choose-sub">Add amount (INR) to each platform. Total must equal ₹2,000.</p>
+            <div class="split-form" id="splitForm">
+              <div class="split-row">
+                <label for="splitAjio">AJIO</label>
+                <input type="number" id="splitAjio" min="0" max="2000" step="100" placeholder="0" data-url="https://www.ajio.com/" data-platform="AJIO">
+              </div>
+              <div class="split-row">
+                <label for="splitAmazon">Amazon</label>
+                <input type="number" id="splitAmazon" min="0" max="2000" step="100" placeholder="0" data-url="https://www.amazon.in/" data-platform="Amazon">
+              </div>
+              <div class="split-row">
+                <label for="splitFlipkart">Flipkart</label>
+                <input type="number" id="splitFlipkart" min="0" max="2000" step="100" placeholder="0" data-url="https://www.flipkart.com/" data-platform="Flipkart">
+              </div>
+              <div class="split-row">
+                <label for="splitMyntra">Myntra</label>
+                <input type="number" id="splitMyntra" min="0" max="2000" step="100" placeholder="0" data-url="https://www.myntra.com/" data-platform="Myntra">
+              </div>
+              <div class="split-row">
+                <label for="splitReliance">Reliance Trends</label>
+                <input type="number" id="splitReliance" min="0" max="2000" step="100" placeholder="0" data-url="https://www.reliancetrends.com/" data-platform="Reliance Trends">
+              </div>
+            </div>
+            <p id="splitTotalMsg" class="split-total" aria-live="polite"></p>
+            <button type="button" id="confirmSplitBtn" class="btn btn-primary">Confirm split & open platforms</button>
           </div>
         </div>
       </section>
@@ -103,10 +145,24 @@
     <div class="modal-backdrop" id="modalBackdrop"></div>
     <div class="modal-content">
       <h3 id="modalTitle" class="modal-title">Ready to redeem?</h3>
-      <p class="modal-text">You’re about to use your <strong>₹2,000</strong> gift card. The platform will open in a new tab.</p>
+      <p id="modalText" class="modal-text">You’re about to use your <strong>₹2,000</strong> gift card. The platform will open in a new tab.</p>
       <div class="modal-actions">
         <button type="button" id="modalCancel" class="btn btn-ghost">Cancel</button>
         <button type="button" id="modalConfirm" class="btn btn-primary">Confirm</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- ========== SPLIT CONFIRM MODAL ========== -->
+  <div id="splitConfirmModal" class="modal" role="dialog" aria-modal="true" aria-labelledby="splitModalTitle" hidden>
+    <div class="modal-backdrop" id="splitModalBackdrop"></div>
+    <div class="modal-content modal-content--wide">
+      <h3 id="splitModalTitle" class="modal-title">Your split</h3>
+      <p class="modal-text">You've allocated your ₹2,000 across these platforms. Open each to redeem.</p>
+      <div id="splitConfirmList" class="split-confirm-list"></div>
+      <div class="modal-actions">
+        <button type="button" id="splitModalClose" class="btn btn-ghost">Close</button>
+        <button type="button" id="splitModalOpenAll" class="btn btn-primary">Open all in new tabs</button>
       </div>
     </div>
   </div>
